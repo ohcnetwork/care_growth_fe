@@ -1,0 +1,249 @@
+/* Every rule is under the plugin's root class, so nothing reaches the host
+   page. Colours are CARE's theme tokens, with fallbacks for the harness. */
+.care-growth-fe {
+  --cg-border: var(--color-border, #e5e7eb);
+  --cg-soft-border: var(--color-soft-border, #f1f2f4);
+  --cg-surface: var(--color-background, #fff);
+  --cg-card: var(--color-card, #fff);
+  --cg-text: var(--color-foreground, #111827);
+  --cg-muted: var(--color-muted-foreground, #6b7280);
+  --cg-soft: var(--color-soft-foreground, #6b7280);
+  --cg-tick: var(--color-placeholder-foreground, #9ca3af);
+  --cg-reading: var(--color-blue-600, #2563eb);
+  --cg-centile: var(--color-emerald-700, #047857);
+  --cg-band: var(--color-emerald-500, #10b981);
+  --cg-warning: var(--color-warning-600, #d97706);
+  --cg-warning-bg: var(--color-warning-100, #fef3c7);
+  --cg-warning-text: var(--color-warning-900, #78350f);
+  --cg-danger: var(--color-danger-600, #dc2626);
+  --cg-danger-bg: var(--color-danger-100, #fee2e2);
+  --cg-danger-text: var(--color-danger-900, #7f1d1d);
+  color: var(--cg-text);
+  font-size: 14px;
+  line-height: 1.5;
+  min-width: 0;
+}
+.care-growth-fe * {
+  box-sizing: border-box;
+}
+.care-growth-fe h2,
+.care-growth-fe h3,
+.care-growth-fe p {
+  margin: 0;
+}
+.care-growth-fe.cg-frame {
+  border: 1px solid var(--cg-border);
+  border-radius: 12px;
+  background: var(--cg-surface);
+}
+.care-growth-fe .cg-frame-title {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 12px;
+  border-bottom: 1px solid var(--cg-border);
+  color: var(--cg-soft);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+.care-growth-fe .cg-frame-body {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+}
+.care-growth-fe .cg-grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 12px;
+}
+.care-growth-fe .cg-card {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--cg-border);
+  border-radius: 12px;
+  background: var(--cg-card);
+}
+.care-growth-fe .cg-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.care-growth-fe .cg-card-heading {
+  min-width: 0;
+}
+.care-growth-fe .cg-card-heading h3 {
+  font-size: 14px;
+  font-weight: 600;
+}
+.care-growth-fe .cg-muted {
+  color: var(--cg-muted);
+  font-size: 12px;
+}
+.care-growth-fe .cg-reading {
+  flex-shrink: 0;
+  text-align: right;
+}
+.care-growth-fe .cg-reading-value {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+.care-growth-fe .cg-reading-meta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  height: 20px;
+  margin-top: 2px;
+  color: var(--cg-muted);
+  font-size: 12px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.care-growth-fe .cg-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+.care-growth-fe .cg-flag-abnormal {
+  background: var(--cg-warning-bg);
+  color: var(--cg-warning-text);
+}
+.care-growth-fe .cg-flag-critical {
+  background: var(--cg-danger-bg);
+  color: var(--cg-danger-text);
+}
+.care-growth-fe .cg-note {
+  margin-top: 6px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--cg-soft-border);
+  font-size: 12px;
+  white-space: pre-line;
+}
+.care-growth-fe .cg-chart {
+  margin-top: 4px;
+  border-radius: 6px;
+  outline: none;
+  user-select: none;
+}
+.care-growth-fe .cg-chart:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-ring, #2563eb);
+}
+.care-growth-fe .cg-chart svg {
+  display: block;
+  overflow: visible;
+}
+.care-growth-fe .cg-grid {
+  stroke: var(--cg-soft-border);
+}
+.care-growth-fe .cg-axis {
+  stroke: var(--cg-border);
+}
+.care-growth-fe .cg-tick {
+  fill: var(--cg-tick);
+  font-size: 11px;
+}
+.care-growth-fe .cg-band {
+  fill: var(--cg-band);
+  fill-opacity: 0.1;
+}
+.care-growth-fe .cg-centile {
+  fill: none;
+  stroke: var(--cg-centile);
+  stroke-width: 1;
+  stroke-opacity: 0.55;
+}
+.care-growth-fe .cg-centile-50 {
+  stroke-width: 1.5;
+  stroke-opacity: 0.7;
+}
+.care-growth-fe .cg-centile-15,
+.care-growth-fe .cg-centile-85 {
+  stroke-dasharray: 4 3;
+  stroke-opacity: 0.4;
+}
+.care-growth-fe .cg-centile-label {
+  fill: var(--cg-tick);
+  font-size: 10px;
+}
+.care-growth-fe .cg-cursor {
+  stroke: var(--cg-muted);
+  stroke-opacity: 0.6;
+  stroke-dasharray: 3 3;
+}
+.care-growth-fe .cg-line {
+  fill: none;
+  stroke: var(--cg-reading);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.care-growth-fe .cg-point {
+  fill: var(--cg-card);
+  stroke: var(--cg-reading);
+  stroke-width: 1.75;
+}
+.care-growth-fe .cg-mark {
+  stroke: var(--cg-card);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+.care-growth-fe .cg-mark-abnormal {
+  fill: var(--cg-warning);
+}
+.care-growth-fe .cg-mark-critical {
+  fill: var(--cg-danger);
+}
+.care-growth-fe .cg-value {
+  fill: var(--cg-text);
+  stroke: var(--cg-card);
+  stroke-width: 3px;
+  paint-order: stroke;
+  stroke-linejoin: round;
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.care-growth-fe .cg-notice,
+.care-growth-fe .cg-empty {
+  padding: 8px 12px;
+  border: 1px dashed var(--cg-border);
+  border-radius: 8px;
+  color: var(--cg-muted);
+  font-size: 12px;
+}
+.care-growth-fe .cg-skeleton {
+  height: 160px;
+  border-radius: 8px;
+  background: var(--cg-soft-border);
+  animation: cg-pulse 1.5s ease-in-out infinite;
+}
+.care-growth-fe .cg-error {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--cg-danger-text);
+}
+.care-growth-fe .cg-error button {
+  padding: 4px 12px;
+  border: 1px solid var(--cg-border);
+  border-radius: 6px;
+  background: var(--cg-card);
+  color: var(--cg-text);
+  font: inherit;
+  cursor: pointer;
+}
+@keyframes cg-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
