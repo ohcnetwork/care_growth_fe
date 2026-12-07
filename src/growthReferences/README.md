@@ -25,7 +25,37 @@ The values are WHO's, unchanged. Cite them as:
   Development of a WHO growth reference for school-aged children and
   adolescents. _Bull World Health Organ_ 2007;85:660–7.
 
-Both packages are © World Health Organization and published under GPL-3.
+## Licence
+
+The JSON files in this directory are © World Health Organization and are
+licensed under the GNU General Public License version 3 (see `COPYING`),
+as published in WHO's packages:
+
+- The `days` rows, from birth to 5 years (weight, length/height, head
+  circumference and BMI for age), come from `anthro` (License: GPL-3) and are
+  GPL-3.0-only.
+- The `months` rows, from 5 to 19 years (weight, length/height and BMI for
+  age), come from `anthroplus` (License: GPL (>= 3)) and are
+  GPL-3.0-or-later.
+
+A file with both parts is distributed as a whole under GPL-3.0. This plugin
+is not affiliated with or endorsed by WHO.
+
+## Changes
+
+2026-12-05: converted from WHO's tab-separated tables to JSON. The values
+are unchanged:
+
+- the rows were split by sex into one file per sex, and the `sex` column
+  dropped;
+- the rows were written in age order, and the `age` column dropped: a row's
+  position gives its age (`days` from 0, `months` from `from`);
+- the `loh` column (L for lying length, H for standing height) of
+  `lenanthro.txt` and `bmianthro.txt` was dropped, leaving L, M and S;
+- the daily table (`anthro`) and the monthly table (`anthroplus`) were put
+  in one file, as `days` and `months`;
+- numbers are JSON numbers, so trailing zeros are not written (`0.08390` is
+  `0.0839`).
 
 ## Format
 
@@ -42,5 +72,6 @@ Both packages are © World Health Organization and published under GPL-3.
 the row for `from + n` months; head circumference has no `months`. Units are
 kg, cm and kg/m².
 
-To regenerate a file, read the WHO table (tab-separated `sex`, `age`, `l`,
-`m`, `s`; sex 1 is male, 2 female), and write its rows in age order.
+To regenerate a file, read the WHO tables (tab-separated `sex`, `age`, `l`,
+`m`, `s`, and `loh` in `lenanthro.txt` and `bmianthro.txt`; sex 1 is male, 2
+female), and write each sex's L, M and S in age order.

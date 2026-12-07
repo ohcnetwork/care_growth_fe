@@ -5,7 +5,7 @@
   "type": "module",
   "description": "WHO growth charts for CARE workspaces: a child's weight, length/height, head circumference and BMI by age against the WHO percentile curves. A frontend-only CARE plugin.",
   "author": "Open Healthcare Network",
-  "license": "MIT",
+  "license": "MIT AND GPL-3.0-only",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

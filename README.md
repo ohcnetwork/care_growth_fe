@@ -92,11 +92,17 @@ Harness query parameters: `dob` (YYYY-MM-DD, empty for none), `gender`,
 
 ## Data and licence
 
-The plugin's code is MIT. The WHO tables in `src/growthReferences/` are
-WHO's, copied from WHO's `anthro` and `anthroplus` R packages (GPL-3,
-© World Health Organization); see the README there for sources and
-citations. WHO's website terms allow non-commercial reuse with attribution.
-Check that these terms suit your deployment before you ship the tables.
+The plugin's code is MIT (see `LICENSE`). The WHO tables in
+`src/growthReferences/` are © World Health Organization and licensed under
+GPL-3 (see `src/growthReferences/COPYING`), as published in WHO's `anthro`
+(GPL-3.0-only) and `anthroplus` (GPL-3.0-or-later) R packages. The README
+there gives their sources, citations and the changes made to them, which
+are format only.
+
+The built plugin includes the tables, so it is distributed under GPL-3.0,
+with its source at <https://github.com/ohcnetwork/care_growth_fe>.
+
+This plugin is not affiliated with or endorsed by WHO.
 
 ## Limits
 
