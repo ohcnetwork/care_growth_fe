@@ -5,7 +5,6 @@ import { formatAge } from "@/lib/format";
 import {
   formatPercentile,
   formatZ,
-  type GrowthFlag,
   type GrowthIndicator,
   type GrowthPoint,
   type GrowthTable,
@@ -35,14 +34,26 @@ function relativeTime(time: number, language: string) {
   return format.format(0, "minute");
 }
 
-function FlagChip({ flag, t }: { flag?: GrowthFlag; t: Translate }) {
-  if (!flag || flag.severity === "normal") return null;
+/** The reading's percentile, coloured by whether it is in range; a reading
+ *  out of range also says which way. */
+function StandingPill({ point, t }: { point: GrowthPoint; t: Translate }) {
+  const flag = point.flag;
+  const out = flag && flag.severity !== "normal";
+  if (point.percentile === undefined && !out) return null;
   return (
-    <span className={`cg-flag cg-flag-${flag.severity}`}>
-      <span aria-hidden="true">{flag.direction === "high" ? "↑" : "↓"}</span>
-      {t(
-        `flag_${flag.severity === "critical" ? "critical_" : ""}${flag.direction}`,
+    <span className={`cg-pill cg-pill-${flag?.severity ?? "normal"}`}>
+      {out && (
+        <>
+          <span aria-hidden="true">
+            {flag.direction === "high" ? "↑" : "↓"}
+          </span>
+          {t(
+            `flag_${flag.severity === "critical" ? "critical_" : ""}${flag.direction}`,
+          )}
+          {point.percentile !== undefined && " · "}
+        </>
       )}
+      {point.percentile !== undefined && formatPercentile(point.percentile)}
     </span>
   );
 }
@@ -83,74 +94,100 @@ export function GrowthCard({
   const previous = index > 0 ? points[index - 1] : undefined;
   const format = (value: number) => value.toFixed(spec.precision);
 
-  const standing = point
-    ? [
-        point.percentile !== undefined && formatPercentile(point.percentile),
-        point.z !== undefined && formatZ(point.z),
-        t("at_age", { age: formatAge(birth, point.time, t) }),
-      ]
-        .filter(Boolean)
-        .join(" · ")
-    : undefined;
+  const age = point && formatAge(birth, point.time, t);
   const change = point && previous ? point.value - previous.value : undefined;
   const flagged = points.filter(
     (candidate) => candidate.flag && candidate.flag.severity !== "normal",
   ).length;
+  // CARE writes English dates day first (9 Jul 2026).
+  const dateLocale = language === "en" ? "en-IN" : language;
   const when =
     point &&
     (focus === undefined
       ? relativeTime(point.time, language)
       : [
-          new Intl.DateTimeFormat(language, {
+          new Intl.DateTimeFormat(dateLocale, {
             day: "numeric",
             month: "short",
             year: "numeric",
-            hour: "2-digit",
+            hour: "numeric",
             minute: "2-digit",
           }).format(point.time),
           point.enteredBy,
         ]
           .filter(Boolean)
           .join(" · "));
+  const meta = point && [t("age_old", { age }), when].join(" · ");
+  const hasNotes = points.some((candidate) => candidate.note);
 
   return (
     <article className="cg-card">
-      <header className="cg-card-header">
-        <div className="cg-card-heading">
-          <h3>{title}</h3>
-          <p className="cg-muted">{table ? standing : t("no_reference")}</p>
-          {outside.length > 0 && (
-            <p className="cg-muted">
-              {t("outside_ages", { count: outside.length })}
-            </p>
-          )}
-          {otherUnit.length > 0 && (
-            <p className="cg-muted">
-              {t("other_unit", { count: otherUnit.length })}
+      {/* Every row is one line whichever reading it shows, so the chart
+          below stays put as the cursor moves between readings. */}
+      <header className="cg-card-header" role="status">
+        <div className="cg-row">
+          <h3 className="cg-clip" title={title}>
+            {title}
+          </h3>
+          {point && (
+            <p className="cg-reading">
+              <span className="cg-reading-value">{format(point.value)}</span>
+              <span className="cg-muted"> {unit}</span>
             </p>
           )}
         </div>
-        {point && (
-          <div className="cg-reading" role="status">
-            <div>
-              <span className="cg-reading-value">{format(point.value)}</span>
-              <span className="cg-muted"> {unit}</span>
-            </div>
-            <div className="cg-reading-meta">
-              <FlagChip flag={point.flag} t={t} />
-              {change !== undefined && (
-                <span title={t("change_since_previous")}>
-                  {`${change > 0 ? "+" : change < 0 ? "−" : "±"}${format(Math.abs(change))}`}
-                </span>
-              )}
-              <span>{when}</span>
-            </div>
-          </div>
+        <div className="cg-row">
+          {table ? (
+            point && (
+              <p className="cg-standing">
+                <StandingPill point={point} t={t} />
+                {point.z !== undefined && (
+                  <span className="cg-muted">{formatZ(point.z)}</span>
+                )}
+              </p>
+            )
+          ) : (
+            <p className="cg-muted cg-clip">{t("no_reference")}</p>
+          )}
+          {change !== undefined && (
+            <p
+              className="cg-change cg-muted"
+              title={t("change_since_previous")}
+            >
+              <span aria-hidden="true">
+                {change > 0 ? "▲" : change < 0 ? "▼" : "±"}
+              </span>{" "}
+              <span className="cg-sr-only">
+                {change > 0 ? "+" : change < 0 ? "−" : ""}
+              </span>
+              {`${format(Math.abs(change))} ${unit}`}
+            </p>
+          )}
+        </div>
+        {meta && (
+          <p className="cg-meta cg-clip" title={meta}>
+            {meta}
+          </p>
+        )}
+        {hasNotes && (
+          <p
+            className={`cg-note cg-clip${point?.note ? "" : " cg-note-empty"}`}
+            title={point?.note}
+          >
+            {point?.note || "\u00a0"}
+          </p>
+        )}
+        {outside.length > 0 && (
+          <p className="cg-muted">
+            {t("outside_ages", { count: outside.length })}
+          </p>
+        )}
+        {otherUnit.length > 0 && (
+          <p className="cg-muted">
+            {t("other_unit", { count: otherUnit.length })}
+          </p>
         )}
       </header>
-      {point?.note && focus !== undefined && (
-        <p className="cg-note">{point.note}</p>
-      )}
       {points.length > 0 && (
         <GrowthChart
           indicator={indicator}
@@ -158,6 +195,7 @@ export function GrowthCard({
           table={table}
           focus={focus}
           onFocus={setFocus}
+          focusLabel={focus === undefined ? undefined : age}
           summary={t("chart_summary", {
             title,
             count: points.length,

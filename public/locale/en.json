@@ -12,6 +12,7 @@
   "retry": "Retry",
   "birth": "Birth",
   "at_age": "at {{age}}",
+  "age_old": "{{age}} old",
   "age_days_short": "{{count}}d",
   "age_months_short": "{{count}}m",
   "age_years_short": "{{count}}y",
@@ -30,5 +31,11 @@
   "change_since_previous": "Change since the previous reading",
   "chart_summary_one": "{{title}}: {{count}} reading, latest {{value}}, {{flagged}} outside the 3rd to 97th percentiles. Use the arrow keys to move between readings.",
   "chart_summary_other": "{{title}}: {{count}} readings, latest {{value}}, {{flagged}} outside the 3rd to 97th percentiles. Use the arrow keys to move between readings.",
-  "entered_by": "Entered by {{name}}"
+  "entered_by": "Entered by {{name}}",
+  "legend_readings": "Readings",
+  "legend_median": "Median (P50)",
+  "legend_inner": "15th–85th",
+  "legend_outer": "3rd–97th",
+  "legend_standards": "WHO Child Growth Standards",
+  "legend_standards_reference": "WHO Child Growth Standards and Reference 2007"
 }
