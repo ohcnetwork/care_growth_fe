@@ -144,7 +144,9 @@ export function GrowthChart({
   const labelled = labelledIndices(points.map((point) => point.value));
 
   const nearest = (clientX: number, svg: SVGSVGElement) => {
-    const px = clientX - svg.getBoundingClientRect().left;
+    // In chart units, also when the page is zoomed or scaled.
+    const box = svg.getBoundingClientRect();
+    const px = ((clientX - box.left) * width) / box.width;
     let best = 0;
     points.forEach((point, index) => {
       if (
@@ -220,7 +222,15 @@ export function GrowthChart({
             </g>
           ))}
           {layout.ages.ticks.map((tick) => (
+            // The focused reading's age label takes the place of ticks it meets.
             <text
+              visibility={
+                focused &&
+                focusLabel &&
+                Math.abs(x(tick) - x(focused.ageDays)) < chipWidth / 2 + 16
+                  ? "hidden"
+                  : undefined
+              }
               key={`x-${tick}`}
               x={x(tick)}
               y={bottom + 16}
@@ -346,14 +356,6 @@ export function GrowthChart({
           })}
           {focused && focusLabel && (
             <g className="cg-age-chip">
-              {/* Covers the age tick under it. */}
-              <rect
-                x={x(focused.ageDays) - chipWidth / 2 - 6}
-                y={bottom + 2}
-                width={chipWidth + 12}
-                height={22}
-                className="cg-age-chip-backing"
-              />
               <rect
                 x={x(focused.ageDays) - chipWidth / 2}
                 y={bottom + 4}

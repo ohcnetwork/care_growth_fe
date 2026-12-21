@@ -261,9 +261,6 @@
 .care-growth-fe .cg-age-chip rect {
   fill: var(--cg-chip);
 }
-.care-growth-fe .cg-age-chip .cg-age-chip-backing {
-  fill: var(--cg-card);
-}
 .care-growth-fe .cg-age-chip text {
   fill: var(--cg-card);
   font-size: 11px;
