@@ -3,11 +3,19 @@ import "../style/growth.css";
 import { useGrowthData } from "@/hooks/useGrowthData";
 import { useTranslation } from "@/hooks/useTranslation";
 import { readingsOf } from "@/lib/api";
-import { birthTime, growthPoints, INDICATORS } from "@/lib/growthReference";
+import {
+  ageAxis,
+  birthTime,
+  growthPoints,
+  INDICATORS,
+} from "@/lib/growthReference";
 import { indicatorsOf } from "@/lib/indicators";
 import type { PluginPatientWidgetProps } from "@/types/host";
 
 import { GrowthCard } from "./GrowthCard";
+
+/** The WHO Child Growth Standards run to five years; the 2007 reference after. */
+const STANDARDS_END_DAYS = 1826;
 
 /**
  * Growth charts of a child: each chosen measurement by age, against the WHO
@@ -54,6 +62,27 @@ export default function GrowthWidget({
     }));
     const empty = charts.filter((chart) => !chart.readings.length);
     const filled = charts.filter((chart) => chart.readings.length);
+    const cards =
+      birth === undefined
+        ? []
+        : filled.map(({ indicator, readings }) => ({
+            indicator,
+            table: data.tables[indicator],
+            ...growthPoints({
+              indicator,
+              readings,
+              birth,
+              table: data.tables[indicator],
+            }),
+          }));
+    const referenced = cards.filter((card) => card.table);
+    const pastStandards = referenced.some(
+      (card) =>
+        ageAxis(
+          card.points.map((point) => point.ageDays),
+          INDICATORS[card.indicator].maxAgeDays,
+        ).domain[1] > STANDARDS_END_DAYS,
+    );
     return (
       <>
         {data.truncated && (
@@ -69,23 +98,54 @@ export default function GrowthWidget({
           )
         ) : (
           <div className="cg-grid-cards">
-            {filled.map(({ indicator, readings }) => (
+            {cards.map((card) => (
               <GrowthCard
-                key={indicator}
-                indicator={indicator}
+                key={card.indicator}
                 birth={birth}
-                table={data.tables[indicator]}
                 t={t}
                 language={i18n.language}
-                {...growthPoints({
-                  indicator,
-                  readings,
-                  birth,
-                  table: data.tables[indicator],
-                })}
+                {...card}
               />
             ))}
           </div>
+        )}
+        {referenced.length > 0 && (
+          <ul className="cg-legend">
+            <li>
+              <svg width="22" height="10" aria-hidden="true">
+                <line x1="1" x2="21" y1="5" y2="5" className="cg-line" />
+                <circle cx="11" cy="5" r="3" className="cg-point" />
+              </svg>
+              {t("legend_readings")}
+            </li>
+            <li>
+              <svg width="18" height="10" aria-hidden="true">
+                <line
+                  x1="1"
+                  x2="17"
+                  y1="5"
+                  y2="5"
+                  className="cg-centile cg-centile-50"
+                />
+              </svg>
+              {t("legend_median")}
+            </li>
+            <li>
+              <span className="cg-swatch cg-swatch-inner" aria-hidden="true" />
+              {t("legend_inner")}
+            </li>
+            <li>
+              <span className="cg-swatch cg-swatch-outer" aria-hidden="true" />
+              {t("legend_outer")}
+            </li>
+            <li className="cg-legend-source">
+              {t(
+                pastStandards
+                  ? "legend_standards_reference"
+                  : "legend_standards",
+              )}
+            </li>
+          </ul>
         )}
         {empty.length > 0 && (
           <p className="cg-empty">

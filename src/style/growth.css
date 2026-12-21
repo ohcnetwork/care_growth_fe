@@ -18,6 +18,10 @@
   --cg-danger: var(--color-danger-600, #dc2626);
   --cg-danger-bg: var(--color-danger-100, #fee2e2);
   --cg-danger-text: var(--color-danger-900, #7f1d1d);
+  --cg-pill-bg: var(--color-emerald-50, #ecfdf5);
+  --cg-pill-text: var(--color-emerald-800, #065f46);
+  --cg-guide: var(--color-gray-300, #d1d5db);
+  --cg-chip: var(--color-gray-900, #111827);
   color: var(--cg-text);
   font-size: 14px;
   line-height: 1.5;
@@ -56,27 +60,39 @@
 .care-growth-fe .cg-grid-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-  gap: 12px;
+  gap: 16px 24px;
 }
 .care-growth-fe .cg-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   min-width: 0;
-  padding: 16px;
-  border: 1px solid var(--cg-border);
-  border-radius: 12px;
-  background: var(--cg-card);
+  padding: 4px 4px 0;
 }
 .care-growth-fe .cg-card-header {
+  display: grid;
+  gap: 4px;
+}
+.care-growth-fe .cg-row {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
-}
-.care-growth-fe .cg-card-heading {
   min-width: 0;
 }
-.care-growth-fe .cg-card-heading h3 {
+.care-growth-fe .cg-row:first-child {
+  align-items: baseline;
+}
+.care-growth-fe .cg-card-header h3 {
   font-size: 14px;
   font-weight: 600;
+}
+/* One line, cut short with an ellipsis rather than wrapped. */
+.care-growth-fe .cg-clip {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .care-growth-fe .cg-muted {
   color: var(--cg-muted);
@@ -84,42 +100,59 @@
 }
 .care-growth-fe .cg-reading {
   flex-shrink: 0;
-  text-align: right;
+  white-space: nowrap;
 }
 .care-growth-fe .cg-reading-value {
-  font-size: 20px;
+  font-size: 24px;
   font-weight: 600;
-  line-height: 1.25;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
   font-variant-numeric: tabular-nums;
 }
-.care-growth-fe .cg-reading-meta {
+.care-growth-fe .cg-standing {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: 6px;
-  height: 20px;
-  margin-top: 2px;
-  color: var(--cg-muted);
-  font-size: 12px;
-  white-space: nowrap;
+  gap: 8px;
+  min-width: 0;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
-.care-growth-fe .cg-flag {
+.care-growth-fe .cg-pill {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
-  height: 18px;
-  padding: 0 6px;
-  border-radius: 4px;
-  font-weight: 500;
+  gap: 3px;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--cg-pill-bg);
+  color: var(--cg-pill-text);
+  font-size: 11px;
+  font-weight: 600;
 }
-.care-growth-fe .cg-flag-abnormal {
+.care-growth-fe .cg-pill-abnormal {
   background: var(--cg-warning-bg);
   color: var(--cg-warning-text);
 }
-.care-growth-fe .cg-flag-critical {
+.care-growth-fe .cg-pill-critical {
   background: var(--cg-danger-bg);
   color: var(--cg-danger-text);
+}
+.care-growth-fe .cg-change {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.care-growth-fe .cg-meta {
+  color: var(--cg-soft);
+  font-size: 12px;
+}
+.care-growth-fe .cg-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 .care-growth-fe .cg-note {
   margin-top: 6px;
@@ -127,10 +160,11 @@
   border-radius: 4px;
   background: var(--cg-soft-border);
   font-size: 12px;
-  white-space: pre-line;
+}
+.care-growth-fe .cg-note-empty {
+  visibility: hidden;
 }
 .care-growth-fe .cg-chart {
-  margin-top: 4px;
   border-radius: 6px;
   outline: none;
   user-select: none;
@@ -152,38 +186,40 @@
   fill: var(--cg-tick);
   font-size: 11px;
 }
+/* The 3rd to 97th percentiles, with the 15th to 85th a shade deeper. */
 .care-growth-fe .cg-band {
   fill: var(--cg-band);
-  fill-opacity: 0.1;
+  fill-opacity: 0.07;
+}
+.care-growth-fe .cg-band-inner {
+  fill-opacity: 0.11;
 }
 .care-growth-fe .cg-centile {
   fill: none;
-  stroke: var(--cg-centile);
+  stroke: var(--cg-band);
   stroke-width: 1;
-  stroke-opacity: 0.55;
+  stroke-opacity: 0.35;
 }
 .care-growth-fe .cg-centile-50 {
-  stroke-width: 1.5;
-  stroke-opacity: 0.7;
-}
-.care-growth-fe .cg-centile-15,
-.care-growth-fe .cg-centile-85 {
-  stroke-dasharray: 4 3;
-  stroke-opacity: 0.4;
+  stroke: var(--cg-centile);
+  stroke-width: 1.25;
+  stroke-opacity: 0.55;
 }
 .care-growth-fe .cg-centile-label {
   fill: var(--cg-tick);
   font-size: 10px;
 }
+.care-growth-fe .cg-centile-label-50 {
+  fill: var(--cg-soft);
+  font-weight: 600;
+}
 .care-growth-fe .cg-cursor {
-  stroke: var(--cg-muted);
-  stroke-opacity: 0.6;
-  stroke-dasharray: 3 3;
+  stroke: var(--cg-guide);
 }
 .care-growth-fe .cg-line {
   fill: none;
   stroke: var(--cg-reading);
-  stroke-width: 2;
+  stroke-width: 2.25;
   stroke-linejoin: round;
   stroke-linecap: round;
 }
@@ -191,6 +227,15 @@
   fill: var(--cg-card);
   stroke: var(--cg-reading);
   stroke-width: 1.75;
+}
+.care-growth-fe .cg-point-active {
+  fill: var(--cg-reading);
+  stroke: var(--cg-card);
+  stroke-width: 2;
+}
+.care-growth-fe .cg-halo {
+  fill: var(--cg-reading);
+  fill-opacity: 0.14;
 }
 .care-growth-fe .cg-mark {
   stroke: var(--cg-card);
@@ -210,8 +255,52 @@
   paint-order: stroke;
   stroke-linejoin: round;
   font-size: 11px;
-  font-weight: 500;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
+}
+.care-growth-fe .cg-age-chip rect {
+  fill: var(--cg-chip);
+}
+.care-growth-fe .cg-age-chip .cg-age-chip-backing {
+  fill: var(--cg-card);
+}
+.care-growth-fe .cg-age-chip text {
+  fill: var(--cg-card);
+  font-size: 11px;
+  font-weight: 600;
+}
+.care-growth-fe .cg-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  margin: 0;
+  padding: 10px 4px 0;
+  border-top: 1px solid var(--cg-soft-border);
+  color: var(--cg-soft);
+  font-size: 11px;
+  list-style: none;
+}
+.care-growth-fe .cg-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.care-growth-fe .cg-legend .cg-legend-source {
+  margin-left: auto;
+}
+.care-growth-fe .cg-swatch {
+  width: 14px;
+  height: 10px;
+  border-radius: 2px;
+}
+.care-growth-fe .cg-swatch-inner {
+  background: color-mix(in srgb, var(--cg-band) 18%, transparent);
+}
+.care-growth-fe .cg-swatch-outer {
+  background: color-mix(in srgb, var(--cg-band) 7%, transparent);
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--cg-band) 35%, transparent);
 }
 .care-growth-fe .cg-notice,
 .care-growth-fe .cg-empty {

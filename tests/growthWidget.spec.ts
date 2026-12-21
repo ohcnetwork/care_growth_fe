@@ -93,7 +93,9 @@ test("charts a girl's readings by age against the WHO percentiles", async ({
     );
     await expect(weight.getByRole("status")).toContainText("7.00");
     await expect(weight.getByRole("status")).toContainText("Low");
-    await expect(weight.getByText(/^P2 · z −2\.0\d · at 1[12]m/)).toBeVisible();
+    await expect(weight.getByText(/^↓Low · P2$/)).toBeVisible();
+    await expect(weight.getByText(/^z −2\.0\d$/)).toBeVisible();
+    await expect(weight.getByText(/^1[12]m( \d+d)? old · /)).toBeVisible();
   });
 
   await test.step("The percentile curves and age axis are drawn", async () => {
@@ -133,7 +135,7 @@ test("reads the patient on history pages, without an encounter", async ({
   await mockApi(page);
   await page.goto("/?history=1");
   await expect(
-    card(page, "Weight for age").getByText(/^P2 · z −2\.0\d/),
+    card(page, "Weight for age").getByText(/^z −2\.0\d$/),
   ).toBeVisible();
 });
 
